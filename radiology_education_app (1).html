@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radiology Education Resources | مصادر تعليم الأشعة التشخيصية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header .subtitle {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+            opacity: 0.95;
+        }
+
+        header .subtitle-ar {
+            font-size: 1.2em;
+            direction: rtl;
+            opacity: 0.95;
+        }
+
+        .controls {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .search-container {
+            margin-bottom: 20px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1em;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .search-container input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .level-section {
+            margin-bottom: 30px;
+        }
+
+        .level-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .level-header:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .level-header h2 {
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.open {
+            transform: rotate(180deg);
+        }
+
+        .level-content {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .level-content.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .resource-category {
+            margin-bottom: 25px;
+        }
+
+        .resource-category h3 {
+            color: #1e3c72;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .resource-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .resource-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-item h4 {
+            color: #2a5298;
+            font-size: 1.2em;
+            margin-bottom: 8px;
+        }
+
+        .resource-item p {
+            color: #666;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .resource-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        .resource-item a:hover {
+            text-decoration: underline;
+        }
+
+        .language-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .lang-en {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .lang-ar {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .lang-both {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 1.2em;
+        }
+
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            header .subtitle {
+                font-size: 1em;
+            }
+
+            .level-header h2 {
+                font-size: 1.3em;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Radiology Education Resources</h1>
+            <h1 style="direction: rtl;">مصادر تعليم الأشعة التشخيصية</h1>
+            <div class="subtitle">Dr. Hisham AlKhatib, Consultant Radiologist</div>
+            <div class="subtitle-ar">د.هشام الخطيب، استشاري الاشعة التشخيصية</div>
+        </header>
+
+        <div class="controls">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="🔍 Search resources... | ابحث عن المصادر...">
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" id="expandAllBtn">📂 Expand All | فتح الكل</button>
+                <button class="btn btn-secondary" id="collapseAllBtn">📁 Collapse All | إغلاق الكل</button>
+            </div>
+        </div>
+
+        <div class="content" id="mainContent">
+            <!-- Primary Level -->
+            <div class="level-section" data-level="primary">
+                <div class="level-header" onclick="toggleSection(this)">
+                    <h2>🟢 Primary Level (Basic Knowledge) | المستوى الأساسي</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="level-content">
+                    <!-- Websites -->
+                    <div class="resource-category">
+                        <h3>🌐 Websites | المواقع الإلكترونية</h3>
+                        <div class="resource-item">
+                            <h4>RadiologyEducation.com <span class="language-tag lang-en">English</span></h4>
+                            <p>A digital library of radiology education resources.</p>
+                            <a href="https://www.radiologyeducation.com/" target="_blank">https://www.radiologyeducation.com/</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>Radiology Masterclass <span class="language-tag lang-en">English</span></h4>
+                            <p>Online medical imaging education resources for medical students, doctors, and allied health care professionals.</p>
+                            <a href="https://www.radiologymasterclass.co.uk/" target="_blank">https://www.radiologymasterclass.co.uk/</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>LearningRadiology.com <span class="language-tag lang-en">English</span></h4>
+                            <p>Award-winning radiologic teaching site for medical students focusing on chest, GI, cardiac, and musculoskeletal.</p>
+                            <a href="http://www.learningradiology.com/" target="_blank">http://www.learningradiology.com/</a>
+                        </div>
+                    </div>
+
+                    <!-- YouTube Channels -->
+                    <div class="resource-category">
+                        <h3>📺 YouTube Channels | قنوات يوتيوب</h3>
+                        <div class="resource-item">
+                            <h4>Radiology Tutorials <span class="language-tag lang-en">English</span></h4>
+                            <p>Focuses on radiology anatomy and physics exams.</p>
+                            <a href="https://www.youtube.com/@radiologytutorials" target="_blank">https://www.youtube.com/@radiologytutorials</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>Radiology Education by Joseph W. Owen, MD <span class="language-tag lang-en">English</span></h4>
+                            <p>Short educational radiology videos for learners of all levels: Medical Students, Residents, Fellows and Attendings.</p>
+                            <a href="https://www.youtube.com/@RadiologyEducation" target="_blank">https://www.youtube.com/@RadiologyEducation</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>Radiology Channel <span class="language-tag lang-en">English</span></h4>
+                            <p>Dedicated to Radiology Education. Lectures and cases ideal for doctors, medical students, radiology technologists & radiologists.</p>
+                            <a href="https://www.youtube.com/radiologychannel" target="_blank">https://www.youtube.com/radiologychannel</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>قناة الأشعة (Radiology Channel) <span class="language-tag lang-ar">العربية</span></h4>
+                            <p>قناة عربية لتعليم الأشعة التشخيصية والتصوير الطبي.</p>
+                            <a href="https://t.me/s/Radiology_Channel" target="_blank">https://t.me/s/Radiology_Channel</a>
+                        </div>
+                    </div>
+
+                    <!-- Textbooks -->
+                    <div class="resource-category">
+                        <h3>📖 Main Textbooks | الكتب الرئيسية</h3>
+                        <div class="resource-item">
+                            <h4>Essentials of Radiology <span class="language-tag lang-en">English</span></h4>
+                            <p>Ideal for radiology residents and medical students, as well as anyone who reads or orders radiology imaging studies.</p>
+                        </div>
+                        <div class="resource-item">
+                            <h4>أساسيات الأشعة التشخيصية (Essentials of Diagnostic Radiology) <span class="language-tag lang-ar">العربية</span></h4>
+                            <p>مرجع شامل باللغة العربية في أساسيات الأشعة التشخيصية - 4 مجلدات.</p>
+                            <a href="https://www.amazon.eg/dp/1608319121" target="_blank">Available on Amazon.eg</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>كتب الأشعة التشخيصية <span class="language-tag lang-ar">العربية</span></h4>
+                            <p>مجموعة متنوعة من كتب الأشعة التشخيصية باللغة العربية.</p>
+                            <a href="https://www.noor-book.com/tag/%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%A3%D8%B4%D8%B9%D8%A9" target="_blank">https://www.noor-book.com</a>
+                        </div>
+                    </div>
+
+                    <!-- Facebook Groups -->
+                    <div class="resource-category">
+                        <h3>👥 Facebook Groups | مجموعات فيسبوك</h3>
+                        <div class="resource-item">
+                            <h4>Learn Radiology <span class="language-tag lang-en">English</span></h4>
+                            <p>Radiology cases, teaching files and more. English posts only.</p>
+                            <a href="https://www.facebook.com/groups/radiologyeducation/" target="_blank">https://www.facebook.com/groups/radiologyeducation/</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>Easy Radiology Learning <span class="language-tag lang-en">English</span></h4>
+                            <p>Community for individuals interested in learning and teaching radiology.</p>
+                            <a href="https://www.facebook.com/groups/1424807701032095/" target="_blank">https://www.facebook.com/groups/1424807701032095/</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>شرح اجهزه الاشعه (Explanation of Imaging Devices) <span class="language-tag lang-ar">العربية</span></h4>
+                            <p>مجموعة متخصصة في شرح أجهزة الأشعة: MRI, CT, SPECT and X-ray.</p>
+                            <a href="https://www.facebook.com/groups/232781587752576/" target="_blank">https://www.facebook.com/groups/232781587752576/</a>
+                        </div>
+                    </div>
+
+                    <!-- Examples -->
+                    <div class="resource-category">
+                        <h3>💡 Examples in Diagnostic Radiology | أمثلة في الأشعة التشخيصية</h3>
+                        <div class="resource-item">
+                            <h4>X-ray Interpretation Basics</h4>
+                            <p>Learning to identify common fractures on plain radiographs (e.g., wrist fracture, ankle sprain).</p>
+                        </div>
+                        <div class="resource-item">
+                            <h4>CT Head for Trauma</h4>
+                            <p>Recognizing acute intracranial hemorrhage or skull fractures on CT scans.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary Level -->
+            <div class="level-section" data-level="secondary">
+                <div class="level-header" onclick="toggleSection(this)">
+                    <h2>🟡 Secondary Level (Intermediate, Residency) | المستوى المتوسط</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="level-content">
+                    <!-- Websites -->
+                    <div class="resource-category">
+                        <h3>🌐 Websites | المواقع الإلكترونية</h3>
+                        <div class="resource-item">
+                            <h4>Radiopaedia.org <span class="language-tag lang-en">English</span></h4>
+                            <p>Peer-reviewed collaborative radiology resource with 65,573+ cases and 17,230+ articles.</p>
+                            <a href="https://radiopaedia.org/" target="_blank">https://radiopaedia.org/</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>The Radiology Assistant <span class="language-tag lang-en">English</span></h4>
+                            <p>Educational site by the Radiological Society of the Netherlands by Frank and Robin Smithuis.</p>
+                            <a href="https://radiologyassistant.nl/" target="_blank">https://radiologyassistant.nl/</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>ESR Modern Radiology eBook <span class="language-tag lang-en">English</span></h4>
+                            <p>Key resource for medical students, residents, and radiologists, with content from leading experts.</p>
+                            <a href="https://www.myesr.org/education/modern-radiology-ebook/" target="_blank">https://www.myesr.org/education/modern-radiology-ebook/</a>
+                        </div>
+                    </div>
+
+                    <!-- Journals -->
+                    <div class="resource-category">
+                        <h3>📰 Journals | المجلات العلمية</h3>
+                        <div class="resource-item">
+                            <h4>Radiology (RSNA) <span class="language-tag lang-en">English</span></h4>
+                            <p>Cutting-edge and impactful imaging research articles, authoritative reviews, multimedia, and expert opinion.</p>
+                            <a href="https://pubs.rsna.org/journal/radiology" target="_blank">https://pubs.rsna.org/journal/radiology</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>European Journal of Radiology <span class="language-tag lang-en">English</span></h4>
+                            <p>International journal communicating state-of-the-art information on imaging developments.</p>
+                            <a href="https://www.ejradiology.com/" target="_blank">https://www.ejradiology.com/</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>Journal of the American College of Radiology (JACR) <span class="language-tag lang-en">English</span></h4>
+                            <p>Timely, pertinent, and important topics affecting the practice of diagnostic radiology.</p>
+                            <a href="https://www.jacr.org/" target="_blank">https://www.jacr.org/</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>British Journal of Radiology <span class="language-tag lang-en">English</span></h4>
+                            <p>Multi-disciplinary journal covering clinical and technical aspects of medical imaging, radiotherapy, oncology.</p>
+                            <a href="https://academic.oup.com/bjr" target="_blank">https://academic.oup.com/bjr</a>
+                        </div>
+                    </div>
+
+                    <!-- Textbooks -->
+                    <div class="resource-category">
+                        <h3>📖 Main Textbooks | الكتب الرئيسية</h3>
+                        <div class="resource-item">
+                            <h4>Grainger & Allison's Diagnostic Radiology <span class="language-tag lang-en">English</span></h4>
+                            <p>Comprehensive textbook covering all aspects of diagnostic radiology.</p>
+                        </div>
+                        <div class="resource-item">
+                            <h4>Osborn's Brain <span class="language-tag lang-en">English</span></h4>
+                            <p>Specialized textbook for neuroradiology.</p>
+                        </div>
+                        <div class="resource-item">
+                            <h4>Diagnostic Imaging Series <span class="language-tag lang-en">English</span></h4>
+                            <p>Comprehensive imaging guides for various organ systems and pathologies.</p>
+                        </div>
+                        <div class="resource-item">
+                            <h4>Expert DDx Series <span class="language-tag lang-en">English</span></h4>
+                            <p>Differential diagnosis guides for radiologists.</p>
+                        </div>
+                        <div class="resource-item">
+                            <h4>المكتبة الإشعاعية (The Radiological Library) <span class="language-tag lang-ar">العربية</span></h4>
+                            <p>مجموعة متنوعة من كتب الأشعة والتصوير الطبي على شكل ملفات PDF.</p>
+                            <a href="https://radktob.wordpress.com/" target="_blank">https://radktob.wordpress.com/</a>
+                        </div>
+                    </div>
+
+                    <!-- Facebook Groups -->
+                    <div class="resource-category">
+                        <h3>👥 Facebook Groups | مجموعات فيسبوك</h3>
+                        <div class="resource-item">
+                            <h4>Radiology education (Radiolopolis) <span class="language-tag lang-en">English</span></h4>
+                            <p>Community for medical professionals to share and learn about radiology education, medical imaging, and anatomy.</p>
+                            <a href="https://www.facebook.com/groups/radiolopolis.education/" target="_blank">https://www.facebook.com/groups/radiolopolis.education/</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>RadioGyan - Radiology Learning Group [International] <span class="language-tag lang-en">English</span></h4>
+                            <p>Shares copyright-free radiology resources and anonymized radiology cases.</p>
+                            <a href="https://www.facebook.com/groups/RadioGyan/" target="_blank">https://www.facebook.com/groups/RadioGyan/</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>مكتبة الاشعة (Radiology Library) <span class="language-tag lang-ar">العربية</span></h4>
+                            <p>سلسلة كتب الأشعة والتصوير الطبي - أول مرجع شامل باللغة العربية.</p>
+                            <a href="https://www.facebook.com/groups/158659090827289/" target="_blank">https://www.facebook.com/groups/158659090827289/</a>
+                        </div>
+                    </div>
+
+                    <!-- Examples -->
+                    <div class="resource-category">
+                        <h3>💡 Examples in Diagnostic Radiology | أمثلة في الأشعة التشخيصية</h3>
+                        <div class="resource-item">
+                            <h4>MRI Knee Protocol and Pathology</h4>
+                            <p>Understanding meniscal tears, ligamentous injuries, and cartilage defects on MRI.</p>
+                        </div>
+                        <div class="resource-item">
+                            <h4>CT Abdomen/Pelvis for Acute Pain</h4>
+                            <p>Diagnosing appendicitis, diverticulitis, or kidney stones using CT imaging.</p>
+                        </div>
+                        <div class="resource-item">
+                            <h4>Ultrasound of the Gallbladder</h4>
+                            <p>Identifying gallstones or cholecystitis on ultrasound examination.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tertiary Level -->
+            <div class="level-section" data-level="tertiary">
+                <div class="level-header" onclick="toggleSection(this)">
+                    <h2>🔴 Tertiary Level (Advanced, Subspecialty) | المستوى المتقدم</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="level-content">
+                    <!-- Websites -->
+                    <div class="resource-category">
+                        <h3>🌐 Websites | المواقع الإلكترونية</h3>
+                        <div class="resource-item">
+                            <h4>RSNA.org <span class="language-tag lang-en">English</span></h4>
+                            <p>Radiological Society of North America, offering various resources, journals, and educational materials.</p>
+                            <a href="https://www.rsna.org/" target="_blank">https://www.rsna.org/</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>Skeletalrad.org <span class="language-tag lang-en">English</span></h4>
+                            <p>Web resources for skeletal trauma assessment and radiological evaluation.</p>
+                            <a href="https://skeletalrad.org/web-resources" target="_blank">https://skeletalrad.org/web-resources</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>ACR.org (Radiology Teaches) <span class="language-tag lang-en">English</span></h4>
+                            <p>Modules for clinical decision-support education built on evidence-based content.</p>
+                            <a href="https://www.acr.org/Education-and-CME/Trainee-Education/Radiology-Teaches" target="_blank">https://www.acr.org/Education-and-CME/Trainee-Education/Radiology-Teaches</a>
+                        </div>
+                    </div>
+
+                    <!-- Journals -->
+                    <div class="resource-category">
+                        <h3>📰 Journals | المجلات العلمية</h3>
+                        <div class="resource-item">
+                            <h4>European Journal of Radiology Open <span class="language-tag lang-en">English</span></h4>
+                            <p>Online only, open access, peer-reviewed journal in Radiology.</p>
+                            <a href="https://www.ejradiology.com/" target="_blank">https://www.ejradiology.com/</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>European Journal of Radiology Artificial Intelligence <span class="language-tag lang-en">English</span></h4>
+                            <p>Leading scientific journal on advances of artificial intelligence in clinical radiology.</p>
+                            <a href="https://www.ejradiology.com/" target="_blank">https://www.ejradiology.com/</a>
+                        </div>
+                        <div class="resource-item">
+                            <h4>Specialized Subspecialty Journals <span class="language-tag lang-en">English</span></h4>
+                            <p>Pediatric Radiology, Neuroradiology, Interventional Radiology, and other subspecialty journals.</p>
+                        </div>
+                    </div>
+
+                    <!-- Textbooks -->
+                    <div class="resource-category">
+                        <h3>📖 Main Textbooks | الكتب الرئيسية</h3>
+                        <div class="resource-item">
+                            <h4>Highly Specialized Textbooks <span class="language-tag lang-en">English</span></h4>
+                            <p>Advanced neuroradiology, cardiac imaging, interventional procedures, and other subspecialty textbooks.</p>
+                        </div>
+                    </div>
+
+                    <!-- Examples -->
+                    <div class="resource-category">
+                        <h3>💡 Examples in Diagnostic Radiology | أمثلة في الأشعة التشخيصية</h3>
+                        <div class="resource-item">
+                            <h4>Advanced Cardiac MRI</h4>
+                            <p>Evaluating myocardial viability, congenital heart disease, or complex arrhythmias using advanced cardiac MRI techniques.</p>
+                        </div>
+                        <div class="resource-item">
+                            <h4>Neuroradiology for Tumors</h4>
+                            <p>Characterizing brain tumors using advanced MRI sequences (e.g., perfusion, spectroscopy, diffusion tensor imaging).</p>
+                        </div>
+                        <div class="resource-item">
+                            <h4>Interventional Radiology Procedures</h4>
+                            <p>Understanding techniques for embolization, biopsies, drain placements, and other minimally invasive procedures.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Dr. Hisham AlKhatib | د.هشام الخطيب | Radiology Education Resources</p>
+            <p>For educational purposes only</p>
+        </footer>
+    </div>
+
+    <script>
+        // Toggle individual sections
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+            
+            content.classList.toggle('show');
+            icon.classList.toggle('open');
+        }
+
+        // Expand all sections
+        document.getElementById('expandAllBtn').addEventListener('click', function() {
+            const allContents = document.querySelectorAll('.level-content');
+            const allIcons = document.querySelectorAll('.toggle-icon');
+            
+            allContents.forEach(content => content.classList.add('show'));
+            allIcons.forEach(icon => icon.classList.add('open'));
+        });
+
+        // Collapse all sections
+        document.getElementById('collapseAllBtn').addEventListener('click', function() {
+            const allContents = document.querySelectorAll('.level-content');
+            const allIcons = document.querySelectorAll('.toggle-icon');
+            
+            allContents.forEach(content => content.classList.remove('show'));
+            allIcons.forEach(icon => icon.classList.remove('open'));
+        });
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const allSections = document.querySelectorAll('.level-section');
+            let hasResults = false;
+
+            allSections.forEach(section => {
+                const resourceItems = section.querySelectorAll('.resource-item');
+                let sectionHasMatch = false;
+
+                resourceItems.forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        item.style.display = 'block';
+                        sectionHasMatch = true;
+                        hasResults = true;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                // Show/hide entire section based on matches
+                if (sectionHasMatch || searchTerm === '') {
+                    section.style.display = 'block';
+                    // Auto-expand sections with matches
+                    if (searchTerm !== '') {
+                        const content = section.querySelector('.level-content');
+                        const icon = section.querySelector('.toggle-icon');
+                        content.classList.add('show');
+                        icon.classList.add('open');
+                    }
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+
+            // Show "no results" message
+            let noResultsMsg = document.getElementById('noResultsMsg');
+            if (!hasResults && searchTerm !== '') {
+                if (!noResultsMsg) {
+                    noResultsMsg = document.createElement('div');
+                    noResultsMsg.id = 'noResultsMsg';
+                    noResultsMsg.className = 'no-results';
+                    noResultsMsg.innerHTML = '🔍 No results found | لم يتم العثور على نتائج';
+                    document.getElementById('mainContent').appendChild(noResultsMsg);
+                }
+                noResultsMsg.style.display = 'block';
+            } else if (noResultsMsg) {
+                noResultsMsg.style.display = 'none';
+            }
+
+            // Reset display when search is cleared
+            if (searchTerm === '') {
+                allSections.forEach(section => {
+                    section.style.display = 'block';
+                    const items = section.querySelectorAll('.resource-item');
+                    items.forEach(item => item.style.display = 'block');
+                });
+            }
+        });
+
+        // Initialize - all sections collapsed by default
+        window.addEventListener('DOMContentLoaded', function() {
+            const allContents = document.querySelectorAll('.level-content');
+            allContents.forEach(content => content.classList.remove('show'));
+        });
+    </script>
+</body>
+</html>
+
